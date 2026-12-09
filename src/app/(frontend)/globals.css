@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+/* ═════════════════════════ CARBON MOTORSPORT: design tokens ═════════════════════════
+ * Contrast (WCAG 2.x), verified in tests/contrast.test.ts:
+ *   white on carbon 19.57 · on graphite 17.81
+ *   mist (body) on carbon 9.23 · graphite 8.40 · graphite-hover 7.54
+ *   muted (secondary) on carbon 5.61 · graphite 5.10 · graphite-hover 4.58
+ *   button: carbon on electric 5.12 · hover: white on electric-hover 5.20
+ *   electric icons / focus on carbon 5.12 · graphite 4.66 · paper 3.54 (UI ≥ 3)
+ *   ink on paper 18.10 · ink-muted on paper 7.26
+ */
+@theme {
+  /* Surfaces */
+  --color-carbon: #0a0c10; /* page background */
+  --color-graphite: #14181e; /* cards, raised surfaces */
+  --color-graphite-hover: #1c222b;
+  --color-steel: #2a313c; /* 1px borders + dividers (decorative) */
+
+  /* Text on dark */
+  --color-mist: #a9b3c1; /* body */
+  --color-muted: #818a97; /* secondary (requested #6E7888 lightened to pass AA on all dark surfaces) */
+
+  /* Accent: buttons, icons, active, focus, glows only. Never headings or paragraphs. */
+  --color-electric: #2d7dff;
+  --color-electric-hover: #1f66e0;
+
+  /* Light rhythm sections (booking + contact) */
+  --color-paper: #f5f6f8;
+  --color-paper-line: #dde1e7; /* decorative dividers on paper */
+  --color-paper-border: #7a8494; /* input borders on white (3.78, UI ≥ 3) */
+  --color-ink: #0a0c10; /* text on paper */
+  --color-ink-muted: #4a5262; /* secondary on paper */
+
+  /* Functional */
+  --color-whatsapp: #0e7a4b; /* white text 5.38 */
+  --color-whatsapp-hover: #0a6039;
+  --color-danger: #b42318; /* on paper / white */
+  --color-success: #0e7a4b;
+
+  /* Typography: exactly four sizes */
+  --text-*: initial;
+  --text-display: clamp(2.75rem, 7vw, 6rem); /* 44 → 96px hero */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2rem, 4.5vw, 3.5rem); /* 32 → 56px section titles */
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.015em;
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.6;
+  --text-small: 0.8125rem; /* 13px labels */
+  --text-small--line-height: 1.45;
+
+  --font-display: var(--font-saira), 'Arial Black', system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-deva: var(--font-devanagari), 'Nirmala UI', 'Mangal', sans-serif;
+
+  --radius-btn: 0.5rem; /* sharp 8px */
+  --radius-card: 0.75rem;
+
+  --shadow-glow: 0 0 0 1px rgb(45 125 255 / 0.55), 0 10px 32px -8px rgb(45 125 255 / 0.55);
+  --shadow-glow-soft: 0 0 24px -4px rgb(45 125 255 / 0.45);
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-sweep: sweep 2.6s var(--ease-studio) 0.35s 1 both;
+  --animate-rise: rise 0.9s var(--ease-studio) 0.15s 1 both;
+
+  @keyframes sweep {
+    from {
+      transform: translateX(-130%) skewX(-20deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(260%) skewX(-20deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* ═════════════════════════ Base ═════════════════════════ */
+@layer base {
+  :root {
+    --focus: var(--color-electric);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-carbon);
+  }
+
+  body {
+    @apply bg-carbon font-sans text-body text-mist antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-white;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 125;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Light rhythm sections: carbon text, carbon headings */
+  .on-light {
+    @apply text-ink;
+    color-scheme: light;
+  }
+  .on-light :is(h1, h2, h3, h4) {
+    @apply text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-electric);
+    color: var(--color-carbon);
+  }
+}
+
+/* ═════════════════════════ Utilities ═════════════════════════ */
+
+/* Expanded heading face */
+@utility font-wide {
+  font-variation-settings: 'wdth' 125;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Short uppercase label (eyebrows, footer headings) */
+@utility label {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Very faint carbon-fibre weave for dark sections (CSS only) */
+@utility texture-carbon {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.022) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 4px);
+  background-size: 6px 6px;
+}
+
+/* Fine engineering grid for dark sections */
+@utility texture-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 1px steel divider that fades at both ends */
+@utility steel-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-steel) 12%, var(--color-steel) 88%, transparent);
+}
+
+/* Thin electric line with a soft glow (under hero CTAs, active states) */
+@utility electric-line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-electric), rgb(45 125 255 / 0.25) 70%, transparent);
+  box-shadow: 0 0 12px 1px rgb(45 125 255 / 0.55);
+}
+
+/* ═════════════════════════ Motion preferences ═════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═════════════════════════ Scroll reveal (CSS only, no JS) ═════════════════════════
+ * Content is always visible without support; with scroll-driven animations it
+ * fades/rises once as it enters the viewport. Disabled for reduced motion. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Placeholder: service bay with overhead LED lights">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14181e"/>
+      <stop offset="1" stop-color="#0a0c10"/>
+    </linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfe0ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#e8f0ff"/>
+      <stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2d7dff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2d7dff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#wall)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <!-- overhead LED bars -->
+  <g filter="url(#glow)" opacity="0.9">
+    <rect x="180" y="120" width="840" height="6" rx="3" fill="url(#led)"/>
+    <rect x="260" y="170" width="680" height="5" rx="2.5" fill="url(#led)" opacity="0.7"/>
+  </g>
+  <rect x="180" y="120" width="840" height="3" rx="1.5" fill="url(#led)"/>
+  <rect x="260" y="170" width="680" height="2" rx="1" fill="url(#led)" opacity="0.8"/>
+  <!-- floor -->
+  <path d="M0 700 L1200 700 L1200 900 L0 900 Z" fill="#07090c"/>
+  <ellipse cx="600" cy="705" rx="460" ry="60" fill="url(#pool)"/>
+  <!-- lift posts -->
+  <g fill="#1c222b" stroke="#2a313c" stroke-width="2">
+    <rect x="200" y="330" width="34" height="370"/>
+    <rect x="966" y="330" width="34" height="370"/>
+  </g>
+  <!-- car on lift (simplified) -->
+  <g transform="translate(250 380)" fill="#11151b" stroke="#2a313c" stroke-width="2">
+    <path d="M20 190 C24 172 44 162 80 158 L160 150 C196 122 242 96 296 90 L416 88 C466 90 504 108 542 134 L584 146 C618 152 638 164 640 182 L642 202 C642 210 636 214 628 214 L40 214 C28 214 20 208 20 200 Z"/>
+    <circle cx="160" cy="214" r="40" fill="#07090c"/>
+    <circle cx="540" cy="214" r="40" fill="#07090c"/>
+  </g>
+  <path d="M410 470 C440 444 480 420 530 410 L660 408 C710 410 748 428 786 454" fill="none" stroke="#2d7dff" stroke-opacity="0.6" stroke-width="2"/>
+  <!-- label -->
+  <text x="600" y="820" fill="#818a97" font-family="Inter, Arial, sans-serif" font-size="22" text-anchor="middle" letter-spacing="3">PHOTO PLACEHOLDER · TECHNICIANS AT WORK</text>
+</svg>
